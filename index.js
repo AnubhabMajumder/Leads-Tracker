@@ -7,11 +7,13 @@ const leadsFromLocalStorage = JSON.parse( localStorage.getItem("myLeads") )
 const tabBtn = document.getElementById("tab-btn")
 
 if (leadsFromLocalStorage) {
+    console.log("leads from local localStorage loaded")
     myLeads = leadsFromLocalStorage
     render(myLeads)
 }
 
 tabBtn.addEventListener("click", function(){    
+    console.log("current tab inserted")
     chrome.tabs.query({active: true, currentWindow: true}, function(tabs){
         myLeads.push(tabs[0].url)
         localStorage.setItem("myLeads", JSON.stringify(myLeads) )
@@ -20,6 +22,7 @@ tabBtn.addEventListener("click", function(){
 })
 
 function render(leads) {
+    console.log("renderd all leads")
     let listItems = ""
     for (let i = 0; i < leads.length; i++) {
         listItems += `
@@ -27,19 +30,30 @@ function render(leads) {
                 <a target='_blank' href='${leads[i]}'>
                     ${leads[i]}
                 </a>
+                <button class="leads" onclick="removeItem(${i})">X</button>
             </li>
         `
     }
     ulEl.innerHTML = listItems
 }
 
+function removeItem(index)
+{
+    console.log("lead deleted")
+    myLeads.splice(index,1)
+    localStorage.setItem("myLeads",JSON.stringify(myLeads))
+    render(myLeads)
+}
+
 deleteBtn.addEventListener("dblclick", function() {
+    console.log("All leads deleted")
     localStorage.clear()
     myLeads = []
     render(myLeads)
 })
 
 inputBtn.addEventListener("click", function() {
+    console.log("New leads inserted")
     myLeads.push(inputEl.value)
     inputEl.value = ""
     localStorage.setItem("myLeads", JSON.stringify(myLeads) )
