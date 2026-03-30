@@ -30,11 +30,18 @@ function render(leads) {
                 <a target='_blank' href='${leads[i]}'>
                     ${leads[i]}
                 </a>
-                <button class="leads" onclick="removeItem(${i})">X</button>
+                <button class="delete-lead" id="delete-leads-${i}">X</button>
             </li>
         `
     }
+
     ulEl.innerHTML = listItems
+    
+    for (let i = 0; i < leads.length; i++)
+    {
+        let item = document.getElementById("delete-leads-"+i)
+        item.addEventListener("click", function(){removeItem(i)})
+    }
 }
 
 function removeItem(index)
