@@ -5,7 +5,9 @@ npm install
 npm start
 ```
 
-Head over to https://vitejs.dev/ to learn more about configuring vite
+## About the project
+This web extension is made to save and keep track of url that may need to be accesed later
+
 ## About Scrimba
 
 At Scrimba our goal is to create the best possible coding school at the cost of a gym membership! 💜
